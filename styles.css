@@ -330,3 +330,82 @@ textarea{min-height:120px;resize:vertical}
 .plans,.pricehero{padding-top:30px}
 }
 .wiz .ws{padding:0}.wiz .ws h2{margin-top:6px}
+
+/* ===== mobile v2: compact, full-bleed first screen ===== */
+@media(max-width:960px){
+body{font-size:17px}
+.wrap{width:calc(100% - 40px)}
+.top .wrap{height:60px}
+.logo svg{height:26px}
+.menu{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;padding:.38em 1em;font-size:.95rem;line-height:1.2}
+.nav{top:60px;padding:6px 20px 20px;box-shadow:0 18px 30px -18px rgba(5,43,43,.35)}
+.nav a{font-size:1.15rem;padding:15px 2px}
+
+/* first screen: photo fills it, words sit at the bottom */
+.hero{display:block;position:relative;height:calc(100svh - 60px);min-height:520px;overflow:hidden;color:#fff;background:var(--ink)}
+.hero .crop{position:absolute;inset:0;height:auto;min-height:0;order:0;z-index:-2;--s:1!important;--x:20%!important;--y:50%!important}
+.hero .crop::after{display:block;background:linear-gradient(180deg,rgba(4,36,36,.1) 0%,rgba(4,36,36,0) 28%,rgba(4,36,36,.62) 56%,rgba(4,36,36,.95) 82%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;height:auto;min-height:0;width:auto;margin:0;background:none;padding:0 20px 28px}
+.hero h1{font-size:clamp(2.2rem,10.4vw,2.9rem);line-height:.96}
+.hero .sub{font-size:1rem;line-height:1.45;margin-top:12px;max-width:none;color:#E7F4F1}
+.hero .acts{margin-top:18px;display:block}
+.hero .acts .btn{width:100%;padding:1.05em 1em;font-size:1.05rem}
+
+/* inner pages: slim photo strip, then the title */
+.ihero .crop,.ihero.flip .crop{height:108px;min-height:0}
+.ihero .copy,.ihero.flip .copy{padding:24px 20px 26px}
+.ihero h1{font-size:clamp(2rem,9.6vw,2.6rem);max-width:none}
+.ihero p{font-size:1rem;margin-top:12px;max-width:none}
+
+section{padding:50px 0}
+h2{font-size:clamp(1.85rem,8.4vw,2.35rem)}
+.lede{font-size:1.02rem;margin-top:14px}
+
+.belt{padding:40px 0 34px}
+.belt h2{font-size:1.45rem;margin-bottom:16px}
+.beltwrap{padding:14px 0}
+.belttrack img{height:36px;margin:0 .45em}
+.belttrack i{width:14px;height:14px;border-width:4px;margin:0 .3em}
+
+.svc{margin-top:22px}
+.svc a{padding:20px 0}
+.svc h3{font-size:1.4rem}
+.svc p{font-size:.98rem;line-height:1.45}
+.svc a::after{font-size:1.4rem}
+
+.cta{padding:44px 0}
+.cta .wrap{display:block}
+.cta h2{max-width:none;font-size:2rem;margin-bottom:22px}
+.cta .btn{width:100%;padding:1.05em 1em}
+.hire{padding:16px 20px;font-size:.92rem;line-height:1.45}
+
+footer{padding:40px 0 26px;font-size:.95rem}
+footer .wrap{gap:22px}
+footer .logo svg{height:62px}
+footer .concept{font-size:.76rem;line-height:1.5;padding-top:18px}
+
+.item{padding:26px 0;gap:10px}
+.item h2{font-size:1.65rem}
+.item p{font-size:1rem}
+.faq details{padding:16px 0}.faq summary{font-size:1.05rem}
+.callbox{padding:26px;border-radius:22px}
+
+.ledger{padding:44px 0 52px}
+.lhead{margin-bottom:26px;gap:18px}
+.lhead .bigring{width:150px;height:150px}.lhead .bigring b{font-size:2.8rem}
+.lrow{padding:20px 0;gap:4px}
+.ten b{font-size:2.9rem}.ten span{font-size:.95rem}
+.lbody p{font-size:1.08rem}
+.lsub{margin:40px 0 12px;font-size:1.45rem}
+.mrow{padding:16px 0}
+
+/* quote form: compact tap rows */
+.wiz{padding:18px 16px 24px}
+.cards{gap:10px;grid-template-columns:1fr}
+.card{flex-direction:row;align-items:center;gap:12px;padding:13px 14px;border-radius:16px}
+.card svg{width:34px;height:34px;flex:none}
+.card b{font-size:1rem}
+.card small{display:none}
+.cards.three .photo{padding:0}
+}
+@media(max-width:380px){.hero h1{font-size:2.1rem}}
