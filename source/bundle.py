@@ -6,7 +6,8 @@ im2=Image.open('hero2.jpg'); im2.thumbnail((1500,2300)); b2=io.BytesIO(); im2.sa
 names=["index","services","pricing","reviews","service-areas","quote"]
 src={n:open(n+".html").read() for n in names}
 s=src["index"]
-head=s[:s.find("</head>")].replace('<link rel="stylesheet" href="styles.css">','')
+FAV="data:image/png;base64,"+base64.b64encode(open("favicon-32.png","rb").read()).decode()
+head=s[:s.find("</head>")].replace('<link rel="stylesheet" href="styles.css">','').replace('href="favicon.ico" sizes="any"','href="'+FAV+'"').replace('href="favicon-32.png"','href="'+FAV+'"')
 hdr=s[s.find("<header"):s.find("</header>")+9].replace(' aria-current=page','')
 ftr=s[s.find("<footer"):s.find("<script")]
 def main_of(t): return t[t.find("</header>")+9:t.find("<footer")]
